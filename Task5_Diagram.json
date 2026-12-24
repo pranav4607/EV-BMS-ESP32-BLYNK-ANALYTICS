@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "author": "PRANAV ASKAR",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-devkit-c-v4",
+      "id": "esp",
+      "top": 19.2,
+      "left": -167.96,
+      "attrs": { "builder": "esp-idf" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn1",
+      "top": -51.4,
+      "left": -144,
+      "attrs": { "color": "green", "xray": "1" }
+    },
+    {
+      "type": "wokwi-lcd1602",
+      "id": "lcd1",
+      "top": 102.4,
+      "left": 72.8,
+      "attrs": { "pins": "i2c" }
+    },
+    { "type": "wokwi-potentiometer", "id": "pot1", "top": -126.1, "left": -38.6, "attrs": {} },
+    { "type": "wokwi-relay-module", "id": "relay1", "top": 269, "left": -57.6, "attrs": {} },
+    { "type": "wokwi-potentiometer", "id": "pot2", "top": -126.1, "left": 230.2, "attrs": {} },
+    { "type": "wokwi-potentiometer", "id": "pot3", "top": -126.1, "left": 143.8, "attrs": {} },
+    { "type": "wokwi-potentiometer", "id": "pot4", "top": -126.1, "left": 57.4, "attrs": {} }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "esp:GND.2", "pot1:GND", "black", [ "v-105.6", "h57.6" ] ],
+    [ "esp:GND.2", "pot4:GND", "black", [ "v-86.4", "h153.6" ] ],
+    [ "esp:GND.2", "pot3:GND", "black", [ "v-67.2", "h240" ] ],
+    [ "esp:GND.2", "pot2:GND", "black", [ "v-28.8", "h326.4" ] ],
+    [ "btn1:1.r", "esp:GND.2", "black", [ "h19.4", "v86.4" ] ],
+    [ "lcd1:GND", "esp:GND.2", "black", [ "v-86.4" ] ],
+    [ "relay1:GND", "esp:GND.2", "black", [ "h-19.2", "v-58", "h115.2", "v-192" ] ],
+    [ "lcd1:VCC", "esp:5V", "red", [ "h-278.4", "v76.9" ] ],
+    [ "relay1:VCC", "esp:VN", "red", [ "h-124.8", "v-211.2" ] ],
+    [ "pot1:VCC", "esp:5V", "red", [ "v278.4", "h-173.6" ] ],
+    [ "pot4:VCC", "esp:5V", "red", [ "v86.4", "h-106.4", "v192" ] ],
+    [ "pot3:VCC", "esp:5V", "red", [ "v48", "h-231.2", "v230.4" ] ],
+    [ "relay1:IN", "esp:19", "green", [ "h9.6", "v-192.2" ] ],
+    [ "btn1:1.l", "esp:18", "cyan", [ "h-86.4", "v163.2" ] ],
+    [ "pot1:SIG", "esp:34", "green", [ "v144", "h-163.6" ] ],
+    [ "pot4:SIG", "esp:35", "green", [ "v153.6", "h-259.6" ] ],
+    [ "pot3:SIG", "esp:32", "green", [ "v163.2", "h-346" ] ],
+    [ "pot2:VCC", "esp:33", "red", [ "v172.8", "h-442.4" ] ],
+    [ "lcd1:SDA", "esp:21", "green", [ "h-144", "v-57.4" ] ],
+    [ "lcd1:SCL", "esp:22", "green", [ "h-144", "v-95.7" ] ]
+  ],
+  "dependencies": {}
+}

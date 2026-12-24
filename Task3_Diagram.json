@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "author": "PRANAV ASKAR",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-devkit-c-v4",
+      "id": "esp",
+      "top": 0,
+      "left": -4.76,
+      "attrs": { "builder": "esp-idf" }
+    },
+    {
+      "type": "wokwi-lcd1602",
+      "id": "lcd1",
+      "top": 256,
+      "left": 15.2,
+      "attrs": { "pins": "i2c" }
+    },
+    { "type": "wokwi-potentiometer", "id": "pot1", "top": 37.1, "left": -201.8, "attrs": {} },
+    { "type": "wokwi-relay-module", "id": "relay1", "top": 432.2, "left": 19.2, "attrs": {} },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn1",
+      "top": -80.2,
+      "left": -28.8,
+      "attrs": { "color": "green", "xray": "1" }
+    },
+    { "type": "wokwi-potentiometer", "id": "pot2", "top": 209.9, "left": -211.4, "attrs": {} },
+    { "type": "wokwi-potentiometer", "id": "pot3", "top": 8.3, "left": 268.6, "attrs": {} },
+    { "type": "wokwi-potentiometer", "id": "pot4", "top": 104.3, "left": 268.6, "attrs": {} }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "lcd1:GND", "esp:GND.2", "black", [ "h-28.8", "v-48", "h201.6", "v-211.2" ] ],
+    [ "lcd1:VCC", "esp:VN", "red", [ "h-96", "v-239.9" ] ],
+    [ "lcd1:SDA", "esp:21", "green", [ "h-67.2", "v-86.2", "h211.2", "v-144" ] ],
+    [ "lcd1:SCL", "esp:22", "green", [ "h-57.6", "v-86.1", "h288", "v-182.4" ] ],
+    [ "pot1:VCC", "esp:5V", "red", [ "v96", "h152.8" ] ],
+    [ "pot2:VCC", "esp:5V", "red", [ "v28.8", "h66.4", "v-105.6" ] ],
+    [ "pot4:VCC", "esp:5V", "red", [ "v28.8", "h-317.6" ] ],
+    [ "pot3:VCC", "esp:5V", "red", [ "v124.8", "h-308" ] ],
+    [ "pot2:GND", "esp:GND.2", "black", [ "v38.4", "h-96", "v-288" ] ],
+    [ "pot3:GND", "esp:GND.2", "black", [ "v-48", "h-192" ] ],
+    [ "pot1:GND", "esp:GND.2", "black", [ "v19.2", "h-67.2", "v-124.8", "h340.76" ] ],
+    [ "pot4:GND", "esp:GND.2", "black", [ "v48", "h-153.6", "v-192" ] ],
+    [ "pot1:SIG", "esp:34", "green", [ "v-38.4", "h162.8" ] ],
+    [ "pot2:SIG", "esp:35", "green", [ "v-201.6", "h182" ] ],
+    [ "pot3:SIG", "esp:33", "green", [ "v-9.6", "h-302.99" ] ],
+    [ "esp:32", "pot4:SIG", "green", [ "h302.59", "v86.4" ] ],
+    [ "relay1:VCC", "esp:VN", "red", [ "h-76.8", "v-412.8", "h48", "v19.2" ] ],
+    [ "relay1:GND", "esp:GND.2", "black", [ "v-48.4", "h384", "v-432", "h-302.44" ] ],
+    [ "relay1:IN", "esp:19", "green", [ "h-19.2", "v-67.4", "h-105.6", "v-307.2" ] ],
+    [ "btn1:1.l", "esp:18", "cyan", [ "h-67.2", "v38.4", "h230.4", "v134.4" ] ],
+    [ "btn1:1.r", "esp:GND.2", "magenta", [ "h57.8" ] ]
+  ],
+  "dependencies": {}
+}
